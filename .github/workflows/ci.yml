@@ -1,0 +1,14 @@
+name: build-taxi-api
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t taxi-api .
+      - name: Run and test
+        run: |
+          docker run -d -p 8000:8000 taxi-api
+          sleep 10
+          curl -f "http://127.0.0.1:8000/predict?distance=3&pickup=74&dropoff=75&hour=18"
